@@ -39,7 +39,7 @@ function play(mode, arena, seed, teams) {
 }
 // What must hold in every mode that has these things, checked every step.
 function watch(w, hit) {
-  const was = w.tubs.map(() => 0); let round = 0, began = 0; const climbs = ['own', 'hill', 'wreck', 'rust', 'wire', 'flag'].includes(w.mode.id);
+  const was = w.tubs.map(() => 0); let round = 0, began = 0; const climbs = ['own', 'hill', 'wreck', 'rust', 'wire', 'flag', 'buoy', 'pins', 'puffer'].includes(w.mode.id);
   return () => {
     if (w.phase === 'over') return; if (round !== w.round) { round = w.round; began = w.t; if (w.mode.id !== 'rust') was.fill(0); }
     if (w.mode.id === 'scrap' && w.clock > 110) hit('a Scrap round over 110 s', w.clock.toFixed(0)); if (w.mode.id === 'fuse' && w.clock > 150) hit('Short Fuse over 150 s'); if (w.mode.id === 'rust' && w.clock > 45) hit('a Rust round over 45 s');

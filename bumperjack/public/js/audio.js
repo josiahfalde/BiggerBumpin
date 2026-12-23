@@ -20,12 +20,12 @@
     boing: [3, .08], horn: [1, .4], launch: [3, .1], tangle: [2, .12], sink: [2, .15], tear: [2, .1], spawn: [2, .12],
     puck: [4, .035], faceoff: [1, .3], sudden: [1, .6],
     take: [2, .1], flagup: [2, .15], flagdrop: [2, .15], flaghome: [2, .2], crown: [1, .5], moving: [1, .5], moved: [1, .5], wreck: [3, .1], saw: [2, .3], sawgo: [2, .3], sawhit: [2, .15],
-    fuse: [2, .15], pass: [2, .1], boom: [2, .1], tick: [1, .09], rust: [2, .15], charge: [2, .07], full: [2, .4], bank: [2, .06], power: [2, .2], bat: [2, .08]
+    fuse: [2, .15], pass: [2, .1], boom: [2, .1], tick: [1, .09], rust: [2, .15], charge: [2, .07], full: [2, .4], bank: [2, .06], power: [2, .2], bat: [2, .08], pin: [4, .03], strike: [1, .5], buzzer: [1, .5], puff: [2, .2]
   };
 
   let vol = parseFloat(store.get('tt.vol')); if (!(vol >= 0 && vol <= 1)) vol = .8;
   let isMuted = store.get('tt.mute') === '1';
-  let ctx = null, master = null, sfxBus = null, musicBus = null, duck = null, noiseBuf = null, tap = null, tapBuf = null;
+  let ctx = null, master = null, sfxBus = null, musicBus = null, duck = null, talkBus = null, hushGain = null, talking = null, noiseBuf = null, tap = null, tapBuf = null;
   let started = false, timer = 0, want = null, uWant = 0, uCur = 0;
   const voices = [], last = {}, players = [];
 
@@ -43,6 +43,7 @@
     duck = ctx.createGain(); duck.gain.value = 1;
     musicBus.connect(duck); duck.connect(master);
     sfxBus = ctx.createGain(); sfxBus.gain.value = SFX_LEVEL; sfxBus.connect(master);
+    talkBus = ctx.createGain(); talkBus.gain.value = 1.7; talkBus.connect(master); hushGain = ctx.createGain(); duck.disconnect(); duck.connect(hushGain); hushGain.connect(master);
     const n = ctx.sampleRate * 2; noiseBuf = ctx.createBuffer(1, n, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
     timer = setInterval(tick, 25);
@@ -272,6 +273,11 @@
     sawgo(o) { const v = voice('sawgo', o.pan, 1.3); if (!v) return; const t = T(); tone(v, 'sawtooth', 420, t, 1.2, .06, { f1: 370, a: .04, flt: ['bandpass', 1700, 1300, 3] }); noise(v, t, 1.1, .07, 'bandpass', 3400, { f1: 2600, q: 4, a: .05 }); },
     sawhit(o) { const v = voice('sawhit', o.pan, .5); if (!v) return; const t = T(); noise(v, t, .3, .34, 'bandpass', 3800, { f1: 2100, q: 3 }); tone(v, 'square', 310, t, .22, .12, { f1: 190, flt: ['bandpass', 1500, 900, 2] }); tone(v, 'sine', 110, t, .14, .3, { f1: 55 }); },
     fuse(o) { const v = voice('fuse', o.pan, .8); if (!v) return; const t = T(); noise(v, t, .75, .13, 'highpass', 3800, { a: .05 }); tone(v, 'triangle', 330, t, .12, .16); tone(v, 'triangle', 247, t + .12, .2, .16); },
+    // Ninepins: hollow wood, no two quite alike; a strike adds a rising peal
+    pin(o) { const v = voice('pin', o.pan, .2); if (!v) return; const t = T(), f = rnd(520, 760) * (o.n > 1 ? 1.5 : 1); tone(v, 'triangle', f, t, .09, .2, { f1: f * .86 }); tone(v, 'sine', f * 2.6, t, .04, .1); noise(v, t, .03, .16, 'bandpass', 2100, { q: 1.4 }); },
+    strike(o) { const v = voice('strike', o.pan, 1); if (!v) return; const t = T(); [523, 659, 784, 1047].forEach((f, i) => { tone(v, 'triangle', f, t + i * .07, .22, .15); tone(v, 'sine', f * 2, t + i * .07, .16, .06); }); },
+    buzzer(o) { const v = voice('buzzer', 0, .8); if (!v) return; const t = T(); for (const f of [156, 208]) tone(v, 'sawtooth', f, t, .55, .13, { a: .01, flt: ['lowpass', 1500] }); },
+    puff(o) { const v = voice('puff', o.pan, .7); if (!v) return; const t = T(); for (let i = 0; i < 3; i++) { noise(v, t + i * .12, .1, .2, 'bandpass', 500 + i * 380, { f1: 900 + i * 500, q: 1.6, a: .03 }); tone(v, 'sine', 150 + i * 70, t + i * .12, .12, .2, { f1: 210 + i * 90 }); } },
     pass(o) { const v = voice('pass', o.pan, .3); if (!v) return; const t = T(); tone(v, 'sine', 300, t, .16, .24, { f1: 760 }); noise(v, t, .14, .1, 'highpass', 3800); },
     tick(o) { const v = voice('tick', o.pan, .08); if (!v) return; const t = T(); tone(v, 'square', 1240, t, .035, .09, { flt: ['lowpass', 3000] }); },
     boom(o) { const v = voice('boom', o.pan, 1.6); if (!v) return; const t = T(); tone(v, 'sine', 110, t, .8, .62, { f1: 30 }); noise(v, t, 1.1, .5, 'lowpass', 2600, { f1: 140 }); noise(v, t, .08, .3, 'highpass', 2500); duckMusic(1); },
@@ -654,6 +660,12 @@
         case 'sawGo': s('sawgo', { pan }); break;
         case 'sawHit': s('sawhit', { pan }); break;
         case 'bomb': s('fuse', { pan }); break;
+        case 'pin': case 'strike': case 'puff': s(e.t, { pan, n: e.n }); break;
+        case 'sling': s('bat', { pan }); s('hit', { power: clamp(e.power / 30, .3, 1), pan }); break;
+        case 'bays': s('moved', {}); break;
+        case 'buzz': s('buzzer', {}); break;
+        case 'towed': s('wreck', { pan }); break;
+        case 'bowl': s('pass', { pan }); break;
         case 'charge': s(e.n >= 10 ? 'full' : 'charge', { pan, n: e.n }); break;
         case 'spark': s('charge', { pan, n: 6 }); break;
         case 'bank': s('bank', { pan, n: e.n }); break;
@@ -663,6 +675,15 @@
         default: break;
       }
     },
+    // the announcers: one recording at a time, with the music held down under them
+    speak(id) {
+      if (!ready()) return Promise.resolve(false); this.shut(); const me = talking = { src: null, done: null };
+      return fetch('voice/' + id + '.mp3').then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then(b => ctx.decodeAudioData(b)).then(buf => new Promise(done => {
+        if (talking !== me) return done(false); const s = me.src = ctx.createBufferSource(); me.done = done; s.buffer = buf; s.connect(talkBus); s.onended = () => { if (talking === me) talking = null; done(true); }; s.start();
+      })).catch(() => false);
+    },
+    shut() { const t = talking; talking = null; if (t && t.src) { t.src.onended = null; try { t.src.stop(); } catch (e) { /* already over */ } t.done(false); } },
+    hush(on) { if (!hushGain) return; const now = ctx.currentTime; for (const [g, v] of [[hushGain, on ? .4 : 1], [sfxBus, on ? SFX_LEVEL * .72 : SFX_LEVEL]]) { g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(v, now, on ? .06 : .3); } },
     // test hooks
     _voices() { return voices.length; },
     _cap: CAP,

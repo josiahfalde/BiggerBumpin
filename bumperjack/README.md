@@ -23,7 +23,7 @@ On the keyboard, Left Shift joins with W A S D, and Enter joins with the arrow k
 
 ## What works
 
-Fourteen games on seven maps:
+Eighteen games on seven maps:
 
 | Game | Aim |
 |---|---|
@@ -41,17 +41,26 @@ Fourteen games on seven maps:
 | Short Fuse | Pass the bomb |
 | Rust | Stay clean |
 | Live Wire | Charge up, then park on the light |
+| Wrecking Buoy | Every car tows a buoy; swing round and sling it into the others |
+| Ninepins | Smash the racks; a clean sweep is a strike |
+| No Vacancy | Too few parking bays: be in one at the buzzer or get towed |
+| Puffer | One car swells up and scores; knock the air out of it and take over |
 
-- Own the Puck, King of the Hill, Wreckers, Scrap and Live Wire can be played solo or in teams
+- Own the Puck, King of the Hill, Wreckers, Scrap, Live Wire, Wrecking Buoy and Ninepins can be played solo or in teams
 - Mix: every game of the party is a different one
 - Pickups, including a magnet that pulls the puck and a shield that knocks it away
 - Long, box-shaped cars that steer from the front: the nose leads, and the tail whips round to hit things
 - Parties of 1 to 10 games that end on a leaderboard, run from the TV or from a phone
 - Eight drivers, paint, patterns, flags and items
 - A solo season of five cups
-- Music and sound, all generated in the browser
+- Two announcers, the Commander and the Professor, who chat through the match (Settings turns them off)
+- Music and sound effects, all generated in the browser
 
 Most testing uses simulated phones and controllers.
+
+## Announcers
+
+Their script is `tools/lines.txt`. After changing it, run `python tools/voices.py <model folder>` to record the new lines; the top of that file says what it needs. The voices are free stock ones, mixed and shaped, and not recordings of anyone.
 
 ## Code
 

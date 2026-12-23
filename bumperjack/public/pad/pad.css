@@ -173,8 +173,8 @@ body.over #item { visibility: hidden; }
 #mbody .words.one { grid-template-columns: 1fr; }
 #mbody .words button { font-size: 18px; min-height: 46px; }
 #menu.list #mbody { gap: 12px; }
-#menu.list .words { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-#menu.list .words button { font-size: 15px; line-height: 1; min-height: 40px; padding: 2px 4px; border-radius: 12px; }
+#menu.list .words { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#menu.list .words button { font-size: 14.5px; line-height: 1; min-height: 42px; padding: 2px 5px; border-radius: 12px; }
 #mbody .words button[aria-pressed="true"] { background: var(--ink); color: var(--rail); }
 .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .mstep { display: grid; grid-template-columns: 1fr 34px 50px 34px; align-items: center; min-height: 46px; padding-left: 10px; border-radius: 14px; background: var(--rail); font-size: 15px; text-align: left; }
@@ -185,10 +185,10 @@ body.over #item { visibility: hidden; }
 @media (orientation: landscape) {
   #menu { display: none; grid-template: auto 1fr / minmax(0, 1fr) 196px; gap: 12px; } body[data-s="menu"] #menu { display: grid; }
   #mbody { grid-area: 1 / 1 / 3 / 2; gap: 10px; } #menu header { grid-area: 1 / 2; flex-direction: column; gap: 8px; } #mgo { grid-area: 2 / 2; align-self: end; padding: 0 12px; }
-  #menu.list #mbody { gap: 10px; } #menu.list .words { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); } #menu.list .words.modes { grid-template-columns: repeat(5, 1fr); }
+  #menu.list #mbody { gap: 10px; } #menu.list .words { grid-template-columns: repeat(7, minmax(0, 1fr)); } #menu.list .words.modes { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .mstep { grid-template-columns: 1fr 44px 62px 44px; padding-left: 14px; font-size: 16px; min-height: 42px; } .mstep button { height: 42px; }
 }
-@media (orientation: landscape) and (max-width: 740px) { #menu.list #mbody { gap: 8px; } #menu.list .words button { min-height: 36px; font-size: 14px; } .mstep { grid-template-columns: 1fr 34px 54px 34px; min-height: 38px; padding-left: 10px; } .mstep button { height: 38px; } }
+@media (orientation: landscape) and (max-width: 740px) { #menu.list #mbody { gap: 8px; } #menu.list .words { gap: 5px; } body[data-s="menu"] #menu.list { grid-template-columns: minmax(0, 1fr) 128px; } #menu.list #mgo { font-size: 26px; } #menu.list .words, #menu.list .words.modes { grid-template-columns: repeat(7, minmax(0, 1fr)); } #menu.list .words button { min-height: 33px; font-size: 13px; padding: 2px 5px; } .mstep { grid-template-columns: 1fr 34px 54px 34px; min-height: 38px; padding-left: 10px; } .mstep button { height: 38px; } }
 
 /* ---------- notes: wrong room, full, removed, moved, offline ---------- */
 #note {

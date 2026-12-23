@@ -1,4 +1,4 @@
-# The newer modes in the real shell: the pick screen (14 modes, Solo or Teams) by keyboard alone, player cards, results, and the phone menu and badge.
+# The newer modes in the real shell: the pick screen (18 modes, Solo or Teams) by keyboard alone, player cards, results, and the phone menu and badge.
 # PORT=8841 python test/games_ui.py [part ...]   parts: menu hud hud:own,hill phone     Shots go to test/shots/games_*.png
 import subprocess, os, sys, time
 from playwright.sync_api import sync_playwright
@@ -16,11 +16,11 @@ try:
     if 'menu' in parts:
       for W,H in ((1366,768),(1920,1080)):
         g=host(W,H); K=lambda k,n=1:[(g.keyboard.press(k),time.sleep(.06)) for _ in range(n)]
-        K('Enter'); K('Enter'); time.sleep(.2); K('Space'); time.sleep(.5); ck(st(g)['screen']=='pick','keyboard reaches the pick screen'); n=g.evaluate('Object.keys(TT.modes).length'); ck(n==14,f"{n} modes")
-        ids=g.evaluate('Object.keys(TT.modes)'); K('ArrowUp',3); K('ArrowLeft',9); K('ArrowRight'); K('ArrowUp'); seen=[]
+        K('Enter'); K('Enter'); time.sleep(.2); K('Space'); time.sleep(.5); ck(st(g)['screen']=='pick','keyboard reaches the pick screen'); n=g.evaluate('Object.keys(TT.modes).length'); ck(n==18,f"{n} modes")
+        ids=g.evaluate('Object.keys(TT.modes)'); K('ArrowUp',3); K('ArrowLeft',11); K('ArrowRight'); K('ArrowUp'); seen=[]
         for r in range(2):
-          for _ in range(7): seen.append(st(g)['pick']['mode']); K('ArrowRight')
-          K('ArrowLeft',6); K('ArrowDown') if r==0 else None
+          for _ in range(9): seen.append(st(g)['pick']['mode']); K('ArrowRight')
+          K('ArrowLeft',8); K('ArrowDown') if r==0 else None
         ck(sorted(seen)==sorted(ids),'arrows reach every mode: '+str(len(set(seen)))); 
         for m in ids:
           g.evaluate("m=>{const b=document.querySelector(`[data-f=\"m-${m}\"]`);b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}",m); bb=g.evaluate(OVER,None)
@@ -48,7 +48,7 @@ try:
     if hud:
       only=hud[0][4:].split(',') if ':' in hud[0] else None; g=host(); g.add_init_script('sessionStorage.clear()')
       SHOW="""([mode,arena,teams,cond])=>{const G=TT.game,S=TT.ui.state();localStorage.setItem('tt.pick',JSON.stringify({mode,arena,teams}));return 1}"""
-      for mode,arena,teams,cond in (('own','barge',True,'w.clock>20'),('hill','market',False,'w.clock>14&&w.m.king>=0'),('flag','plaza',False,"w.m.goals[0]+w.m.goals[1]>0"),('wreck','boatyard',True,'w.clock>25'),('scrap','sawmill',False,'w.tubs.filter(t=>t.state=="out").length==3'),('fuse','carousel',False,'w.m.bombs.some(b=>b.t<1.6)'),('rust','market',False,'w.tubs.filter(t=>t.rust).length==4'),('wire','lighthouse',True,'w.clock>20')):
+      for mode,arena,teams,cond in (('own','barge',True,'w.clock>20'),('hill','market',False,'w.clock>14&&w.m.king>=0'),('flag','plaza',False,"w.m.goals[0]+w.m.goals[1]>0"),('wreck','boatyard',True,'w.clock>25'),('scrap','sawmill',False,'w.tubs.filter(t=>t.state=="out").length==3'),('fuse','carousel',False,'w.m.bombs.some(b=>b.t<1.6)'),('rust','market',False,'w.tubs.filter(t=>t.rust).length==4'),('wire','lighthouse',True,'w.clock>20'),('buoy','boatyard',True,'w.clock>12&&w.m.buoys.filter(p=>Math.hypot(p.vx,p.vz)>14).length>1'),('pins','plaza',False,'w.clock>15&&w.m.racks.some(r=>r.pins.some(p=>!p.up&&p.t<.3)&&r.pins.some(p=>p.up))'),('bays','market',False,'w.m.left<1.6&&w.m.stage>1'),('puffer','carousel',False,'w.clock>14&&w.m.air>6&&w.m.air<8.5')):
         if only and mode not in only: continue
         g.evaluate(SHOW,[mode,arena,teams,'']); g.reload(); g.wait_for_function('window.TT&&TT.ui'); time.sleep(.3); g.keyboard.press('Enter'); g.keyboard.press('Enter'); time.sleep(.1); g.keyboard.press('Space'); time.sleep(.2); g.keyboard.press('Space'); time.sleep(.3)
         ck(g.evaluate('TT.game.w.mode.id')==mode and st(g)['screen']=='play',mode+' starts')

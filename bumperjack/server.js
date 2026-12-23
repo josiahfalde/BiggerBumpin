@@ -10,7 +10,7 @@ const ROOM = (() => {
   try { if (Date.now() - fs.statSync(ROOMF).mtimeMs < 12 * 3600e3) { const r = fs.readFileSync(ROOMF, 'utf8').trim(); if (/^[A-Z]{4}$/.test(r)) return r; } } catch {}
   const r = Array.from(crypto.randomBytes(4), b => 'ABCDEFGHJKMNPQRSTUVWXYZ'[b % 23]).join(''); try { fs.writeFileSync(ROOMF, r); } catch {} return r;
 })();
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp4': 'video/mp4', '.webm': 'video/webm', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp4': 'video/mp4', '.webm': 'video/webm', '.ico': 'image/x-icon' };
 const LIMIT = { sockets: 48, perIp: 6, msgsPerSec: 150, dropAt: 600 }; // a phone sends at most ~62/s
 
 // Which address phones should use. The Windows mobile hotspot (192.168.137.1, adapter "Local Area Connection* N")

@@ -1,0 +1,606 @@
+# The announcers' script. [moment], then short exchanges with a blank line between them. C is the Commander, P the Professor.
+# The Commander ran a harbour ferry for thirty years and has seen worse. The Professor studies bumping and has never once been calm about it.
+[start]
+P: Bumper cars, a crowd, and nobody supervising. I have waited all day for this.
+C: You had lunch.
+P: I waited through lunch.
+
+C: Belts on. Elbows in. Go hit something.
+
+P: Statistically, one of these drivers is about to have a wonderful time.
+C: And the others?
+P: The others are how.
+
+C: I ran a ferry for thirty years. I never hit one thing.
+P: Were you happy?
+C: No.
+
+P: Welcome back! I have prepared notes.
+C: Nobody asked for notes.
+P: Nobody ever does. That is why there are so many.
+
+C: New floor. Same problem. Too many drivers on it.
+
+P: My heart is going like a little outboard motor.
+C: Sit down, Professor.
+
+C: Rule one. Steer.
+P: And rule two?
+C: They never get to rule two.
+
+P: I have a theory about who wins this.
+C: Is it whoever drives best?
+P: It was more interesting when I said it in my head.
+
+C: They look nervous. They should.
+[overboard]
+P: The floor is going to fall away, piece by piece.
+C: Then do not stand on the falling piece.
+P: That is honestly most of the lecture.
+
+C: Water below. Trouble above. Pick one.
+
+P: Watch the edges, everybody. The edges are watching you.
+[hockey]
+P: Ice! Finally! I was born for this one.
+C: You fell over on the way in.
+P: Gracefully.
+
+C: Puck goes in their net. Not ours. I will not explain it twice.
+
+P: A quick nose, a wide tail, and a cold puck. That is poetry where I come from.
+C: Where you come from it is winter ten months a year.
+P: Eleven, if you do it right.
+[pearls]
+P: Pearls everywhere! Oh, they bounce out if you get hit.
+C: So do not get hit.
+
+C: Greedy drivers carry the most. Slow drivers lose the most. Usually same driver.
+[ball]
+P: One enormous beach ball and nobody in charge of it.
+C: Reminds me of the harbour board.
+
+C: Hit the ball. Not each other. Fine. Also each other.
+[paint]
+P: It is an art class with collisions.
+C: I would have stayed in school for that.
+
+C: Paint the floor. Then defend it like you paid for it.
+[gull]
+P: The gull is back. I tried to study her once.
+C: What did you learn?
+P: She keeps sandwiches.
+
+C: Do not trust the bird.
+[own]
+P: Touch the puck and it wears your colour. Hold on to it as long as you can.
+C: Possession. The rest is noise.
+
+C: One puck. Everybody wants it. Nobody shares. Like a family dinner.
+[hill]
+P: Stay in the ring. It sounds simple, and that is the cruel part.
+
+C: Get in the circle. Stay in the circle.
+P: What about personal growth?
+C: Do it in the circle.
+[flag]
+P: Take their flag, bring it home, and try not to look too pleased.
+
+C: Somebody stays home and guards. Nobody ever wants to. That is how flags go missing.
+[wreck]
+P: Oh dear. This one is just the hitting.
+C: I cleared my whole evening.
+
+C: Break them down before they break you down. Aim for the side. The side never sees it coming.
+[scrap]
+P: Bits and bolts! Pick up what falls off and carry it home.
+C: Whose bits?
+P: That is a delicate question.
+
+C: Scrap is worth nothing until it is in the bin.
+[fuse]
+P: Someone out there is holding a very short fuse.
+C: Then give it to a friend.
+
+C: Tick. Tick. Tick. I love this one.
+P: You are enjoying it too much.
+[rust]
+P: The rust spreads by touch. It is a public health situation.
+C: Drive away from the orange one.
+
+C: Stay clean as long as you can. Nobody stays clean forever.
+[wire]
+P: Fill up on sparks and then let it all go at once. I had a professor like that.
+
+C: Charge up. Then do not waste it on a wall.
+[buoy]
+P: Every car is towing a great big buoy. Turn hard and the buoy goes wide.
+C: Finally. A sport.
+
+C: Do not hit them with the car. Any fool can do that. Hit them with the thing behind the car.
+
+P: It is a pendulum! With a licence plate!
+[pins]
+P: Nine pins, one tail, and no gutters. Paradise.
+
+C: Hit the middle. The middle knows everybody.
+
+P: The gold pin is worth three. Do not ask who decided. It was me.
+C: It was me.
+[bays]
+P: There are never quite enough parking spots. It is the most realistic one we have.
+
+C: Find a spot. Sit in it. Be unpleasant to anyone who asks.
+
+P: I once circled a lot for an hour and ten minutes.
+C: Did you find one?
+P: I took the bus home.
+[puffer]
+P: One of them is about to swell up like a startled fish.
+C: I have worked with people like that.
+
+C: Big target. Hit it until it is a small target.
+
+P: Being large is very tiring. Everyone has opinions about it.
+[mid]
+P: Do you ever wonder what the cars think about?
+C: No.
+P: I think they think about corners.
+
+C: You know what I see out there?
+P: Beauty?
+C: Late braking.
+
+P: My grandmother drove a snowplough. She would have cleaned up here.
+C: I would like to have met her.
+P: She would have moved you.
+
+C: Quiet night on the water once. Flat calm. I hated it.
+P: Why?
+C: Nothing to complain about.
+
+P: I have worked out the perfect angle. It is all in the tail.
+C: How do you turn it into a hit?
+P: I am sorry, I am more of a theory person.
+
+C: Half of them are aiming. Half of them are guessing.
+P: Which half is winning?
+C: Guessing.
+
+P: There is a pattern in this. I can almost see it.
+C: It is people hitting people.
+P: Yes! That is the pattern!
+
+C: Somebody out there is saving their boost.
+P: For what?
+C: For after they lose, it looks like.
+
+P: When you swing the back end out, you are really asking a question.
+C: And the answer is always bang.
+
+C: I had a deckhand who drove like that.
+P: What happened to him?
+C: He is a deckhand on a different boat.
+
+P: I brought snacks. Would you like a cracker?
+C: What kind?
+P: They were crackers. They are crumbs now. It has been a rough night.
+
+C: Eyes up. Look where you are going, not where you have been.
+P: I got a doctorate for a longer version of that.
+
+P: My students asked me if bumping has a meaning.
+C: What did you tell them?
+P: I bumped one.
+C: Best lesson you ever gave.
+
+C: I do not like that corner.
+P: What is wrong with it?
+C: It is where people go to stop.
+
+P: They are all friends, you know. Out in the real world.
+C: Not after this.
+
+C: Patience. Wait for them to turn. Then hit the part that is turning.
+P: That is surprisingly tender advice.
+
+P: I tried driving one of these this morning.
+C: And?
+P: I would like to apologise to the wall.
+
+C: See how they bunch up? That is fear.
+P: I thought that was friendship.
+C: Looks the same from up here.
+
+P: What did you want to be when you were little, Commander?
+C: Taller.
+
+P: If you listen closely, every bumper has its own note.
+C: I hear a lot of the same note.
+
+C: Nobody is watching the door.
+P: There is no door.
+C: That is why nobody is watching it.
+
+P: I wrote a paper on this exact manoeuvre.
+C: Did anybody read it?
+P: My mum said the font was nice.
+
+C: Thirty years at sea. Never saw a turn that bad.
+P: You just saw two.
+C: I am aware.
+
+P: I feel that we should be educating people.
+C: They are getting educated right now. Look at that one.
+
+C: Speed is not a plan.
+P: But it is a lovely feeling.
+C: So is a plan.
+
+P: I love how nobody has a map.
+C: It is one room.
+P: And still, look at them.
+
+C: Hands at ten and two. When did people stop doing that?
+P: These have a thumb stick.
+C: Thumbs at ten and two.
+
+P: We get along quite well, do we not?
+C: We are at work.
+P: So that is a yes.
+
+C: That one is thinking too long.
+P: Thinking is underrated.
+C: Not at that speed.
+
+P: I am told the loser washes the cars.
+C: Who told you that?
+P: I have just decided it.
+
+C: You are leaning on my side of the desk.
+P: Sorry. It gets exciting over here.
+
+P: Somebody is due for a comeback. I can feel it in my knees.
+C: That is just your knees.
+
+C: Reverse works too, you know.
+P: Has anyone ever won by going backward?
+C: I backed a ferry into first place once.
+P: I have so many questions.
+
+P: It is all momentum, you see. It never disappears. It only finds someone new.
+C: It just found that one.
+
+C: I would drive this differently.
+P: Differently in what way?
+C: Angrier.
+
+P: In spring we do this outdoors, you know, back home. Between the snowbanks.
+C: That is called traffic.
+
+C: Best thing you can do after a bad hit is turn around.
+P: And forgive them?
+C: And return it.
+
+P: Are we allowed to have favourites?
+C: No.
+P: I have eight.
+
+C: Fog came in so thick one night I steered by smell.
+P: What does a harbour smell like?
+C: Closer than you want.
+
+P: If I had a boat, I would name it Reasonable Doubt.
+C: I would not get on that boat.
+
+C: You hum when you are nervous.
+P: I was not humming.
+C: Then something is wrong with the wiring.
+
+P: You can tell a lot about a person by how they leave a corner.
+C: That one left it in pieces.
+
+C: Somebody taught that driver manners. It is costing them.
+
+P: I once lost a race to a parked car.
+C: How?
+P: It had better position.
+
+C: I have seen gulls with a better line than that.
+
+P: It smells a bit like popcorn and hot rubber in here.
+C: That is the smell of a good evening.
+P: Commander! That was nearly sentimental.
+
+C: What is in the notebook?
+P: Diagrams. Feelings. A recipe for butter tarts.
+C: Give me the recipe.
+
+P: Do you think they can hear us down there?
+C: If they could, they would drive better.
+
+C: Never follow the loud one. Follow the one behind the loud one.
+
+P: My first bumper car was red. I cried when they made me get out.
+C: How old were you?
+P: Thirty one.
+
+C: Two kinds of driver. Ones who brake, and ones who find out.
+
+P: There is a word in my field for what just happened.
+C: What is the word?
+P: Whoops.
+
+C: That was a good move, right up until the end of it.
+
+P: I wonder who sweeps up after all this.
+C: Look at your contract.
+P: Oh no.
+
+C: You need to breathe between sentences.
+P: I have found that it slows me down.
+
+P: Somebody should build a bridge right there.
+C: Why?
+P: I just like bridges.
+
+C: Tide is turning.
+P: Really? You can feel it?
+C: No. It is on the clock.
+
+P: Imagine all this, but with mittens on.
+C: Is that how you do it at home?
+P: From October until May.
+
+C: I like that one. No plan. Full commitment.
+
+P: Some people collect stamps. I collect skid marks.
+C: Do not say that at a party.
+P: I have. Twice.
+
+C: If you are lost, go to the middle. Everybody ends up there anyway.
+
+P: I counted nine near misses in the last minute.
+C: That is nine people who need to try harder.
+
+C: My knee says rain.
+P: We are under a roof.
+C: My knee is not up here for the roof.
+
+P: What would you put on a flag, if you had one?
+C: The word no.
+
+C: That driver has been going in circles for a while now.
+P: Orbiting. We say orbiting.
+
+P: I believe that bumping is a kind of conversation.
+C: Then these people never listen.
+
+C: Keep your friends close. It makes them easier to hit.
+
+P: Do you miss the ferry?
+C: Every day at five fifteen.
+P: What happened at five fifteen?
+C: Soup.
+
+P: I sent you a birthday card, you know.
+C: I know. It had a graph in it.
+
+C: The quiet ones win these things.
+P: I have never been the quiet one.
+C: I noticed.
+
+P: They have all stopped using the outside lane.
+C: There are no lanes.
+P: Not with that attitude.
+
+C: A straight line is the shortest way to get hit.
+
+P: Quick question. What is the opposite of a bumper?
+C: A meeting.
+
+C: I give that turn a four.
+P: Out of five?
+C: Out of a lot.
+
+P: You smiled! I saw you smile!
+C: That was the light.
+[hit]
+P: Oh, that went right through the bumper!
+
+C: Now that was a hit.
+
+P: Ouch! I felt that in my notes!
+
+C: That one gets remembered.
+P: Or forgotten completely, actually.
+
+C: Clean. Ugly. Effective.
+
+P: That is going to leave an outline!
+
+C: Side on. That is how you do it.
+
+P: Sorry! Sorry on their behalf!
+
+C: Somebody check on that one.
+
+P: What a wallop! Did you see the tail come about?
+C: I saw the front go away.
+
+C: That is a dent.
+
+P: Physics one, driver nothing!
+
+C: Loud. I like loud.
+
+P: Oh, I have to write that down!
+[fall]
+P: Splash! Oh, that is cold.
+
+C: Man overboard.
+
+P: And into the drink!
+
+C: The floor was right there.
+
+P: They are fine. They are damp, but they are fine.
+
+C: That is not where the car goes.
+
+P: Gone! Without so much as a goodbye!
+[wrecked]
+C: That car is finished.
+
+P: Oh no, there are pieces! There are so many pieces!
+
+C: Wrecked. Send the broom.
+
+P: It was a good car. It had a nice face.
+C: It has several faces now.
+
+C: One less.
+[goal]
+P: It is in! It is in the net! Oh, wonderful!
+
+C: That is a goal. That is how you finish.
+
+P: Scores! I dropped my pencil!
+
+C: Nobody was home.
+P: Nobody was even in the neighbourhood!
+
+C: Straight in. No argument.
+
+P: Goal! That is a goal! Sorry, I am standing up.
+C: You are standing on my foot.
+
+C: Somebody forgot to defend.
+
+P: Bent it in off the tail! Did you see that?
+[own_goal]
+C: Wrong net.
+
+P: Oh no. Oh, buddy. That one was yours.
+
+C: Technically accurate. Wrong end.
+
+P: We do not laugh at own goals.
+C: I do.
+[capture]
+P: The flag is home! Hang it up somewhere nice!
+
+C: Captured. Textbook.
+
+P: They walked right in and took it!
+C: They drove.
+[strike]
+P: Strike! All nine! Oh, that is tidy!
+
+C: Strike. That is one pass and no survivors.
+
+P: Every last pin! I could weep!
+
+C: Nine for nine.
+[sling]
+C: That buoy came all the way around.
+
+P: Right in the ribs with the buoy! Marvellous!
+
+C: Never saw the rope.
+
+P: What a swing! That is a full pendulum, that is!
+
+C: Tie a knot like that and people respect you.
+[puff]
+P: They are swelling up! Everybody back!
+
+C: We have a new big one.
+
+P: Oh, look at the spikes on that!
+
+C: Bigger target now.
+[towed]
+C: No spot. No ride.
+
+P: Towed! And they never give you a nice day, do they?
+
+C: Hook it up. Take it away.
+
+P: There was room for one more! No, sorry, there was not.
+[boom]
+P: Kaboom! Oh, that was the fuse, all right.
+
+C: Should have passed it on.
+
+P: There goes the fuse, and there go the eyebrows!
+[rusty]
+C: And the rust takes another.
+
+P: Oh, that is spreading nicely. I mean terribly.
+
+C: You could have just kept driving.
+[saw]
+P: Saw! There is a saw! Why is there a saw?
+
+C: Sawmill. It is in the name.
+
+P: Right into the blade! Oh, that is going to need a sticker.
+[two]
+P: Only two left. I cannot look. I am looking.
+
+C: Two cars. One ending.
+
+P: It is down to the last pair! Closer, closer!
+
+C: Now we find out who was hiding.
+[late]
+C: Ten seconds.
+
+P: Ten seconds left! Do something reckless!
+
+C: Clock is almost gone. Move.
+
+P: There is hardly any time! Oh, I hate this, I love this!
+[sudden]
+C: Next one wins it. Do not blink.
+
+P: All tied up! The next one takes everything!
+
+C: Even. I do not like even. Somebody fix it.
+[round]
+C: That round is over. Shake it off.
+
+P: One round down! I have already filled a notebook.
+
+C: Winner, do not relax. Everyone else, do not sulk.
+
+P: And again! From the top!
+[end]
+P: That is it! What a finish! Somebody hug me!
+C: No.
+
+C: It is over. Fine driving. From some of you.
+
+P: We have a winner! And several people with a story to tell!
+
+C: That is the match. Park them straight.
+
+P: I would like everyone to know I called it.
+C: You did not.
+P: I called it quietly.
+
+C: The winner earned that. The rest of you, there is another one coming.
+
+P: Magnificent. I am going to need a cup of tea.
+C: Make it two.
+
+C: Well driven. Do not let it go to your head.
+P: Let it go to your head a little!
+[idle]
+C: Is anyone driving that one?
+
+P: One of them has stopped. Perhaps they are reflecting.
+C: Perhaps they are asleep.
+
+C: Parked is not a strategy.

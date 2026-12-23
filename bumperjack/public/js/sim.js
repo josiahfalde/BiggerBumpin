@@ -134,7 +134,7 @@
       if (t.boosting) t.boost = Math.max(0, t.boost - P.boostDrain * dt);
       else if (!n.boost) t.boost = Math.min(1, t.boost + P.boostFill * dt);
       const cx = Math.cos(t.a), cz = Math.sin(t.a), fx = Math.cos(t.a + ahead), fz = Math.sin(t.a + ahead);
-      const acc = (t.boosting ? P.boostAccel : P.accel) * mag * ctl * (t.fx.tangle ? .6 : 1) * (fl.trac == null ? 1 : fl.trac) / (.5 + .5 * t.mass); // trac: how well wheels bite (ice is low)
+      const acc = (t.boosting ? P.boostAccel : P.accel) * mag * ctl * (t.fx.tangle ? .6 : 1) * (fl.trac == null ? 1 : fl.trac) / (t.puff ? 1 : .5 + .5 * t.mass); // trac: how well wheels bite (ice is low)
       t.vx += (fx * acc + (fl.gx || 0)) * dt; t.vz += (fz * acc + (fl.gz || 0)) * dt;
       // friction acts against motion relative to the floor, sideways grip against skid
       const slip = Math.max(fl.slip || 0, t.fx.soap ? .9 : 0);
@@ -155,6 +155,7 @@
     t.x += t.vx * dt; t.z += t.vz * dt; t.y += t.vy * dt;
     if (t.state === 'drive' && t.y < 0 && w.floorAt(t.x, t.z)) t.y = 0;
     if (t.state === 'drive') for (const s of w.walls) hitWall(w, t, s);
+    t.ox = t.x; t.oz = t.z; // where the walls last left this car
     if (t.y < P.outDepth) {
       t.outs++; t.item = null; t.fx = {}; w.emit('splash', { id: t.id, x: t.x, z: t.z });
       const by = w.t - t.lastHitT < 5 ? t.lastHit : -1;
@@ -168,10 +169,11 @@
   // Walls are capsules: {x1,z1,x2,z2,r,bounce, vx?,vz? (moving wall velocity), hop? (height it blocks up to)}
   function hitWall(w, t, s) {
     if (t.y > (s.hop || 1.4)) return;
-    const dx = s.x2 - s.x1, dz = s.z2 - s.z1, L = dx * dx + dz * dz, u = L ? clamp(((t.x - s.x1) * dx + (t.z - s.z1) * dz) / L, 0, 1) : 0;
+    const dx = s.x2 - s.x1, dz = s.z2 - s.z1, L = dx * dx + dz * dz; if (t.ox != null && L && !s.vx && !s.vz) crossed(t, s, dx, dz);
+    const u = L ? clamp(((t.x - s.x1) * dx + (t.z - s.z1) * dz) / L, 0, 1) : 0;
     let nx = t.x - (s.x1 + dx * u), nz = t.z - (s.z1 + dz * u), d = Math.hypot(nx, nz); if (d >= REACH * t.r + s.r) return;
     const need = HR * t.r + s.r, q = closest(core(t), L ? [[s.x1, s.z1], [s.x2, s.z2]] : [[s.x1, s.z1]]);
-    const cut = inside(t, s.x1 + dx * u, s.z1 + dz * u); if (q[0] >= need && !cut) return; // cut: the wall runs through the car, so push from its centre
+    const cut = inside(t, s.x1 + dx * u, s.z1 + dz * u) || (q[1] - q[3]) * nx + (q[2] - q[4]) * nz < 0; if (q[0] >= need && !cut) return; // cut: the wall runs through the car, or a corner is through it, so push from its centre
     if (cut || q[0] < 1e-6) { if (d < 1e-6) { nx = 1; nz = 0; d = 1; } nx /= d; nz /= d; d = 0; } else { d = q[0]; nx = (q[1] - q[3]) / d; nz = (q[2] - q[4]) / d; }
     t.x += nx * (need - d); t.z += nz * (need - d);
     const vn = (t.vx - (s.vx || 0)) * nx + (t.vz - (s.vz || 0)) * nz;
@@ -180,6 +182,11 @@
       if (vn < -3) twist(t, (q[1] - t.x) * nz - (q[2] - t.z) * nx, -vn * t.mass * .12);
       if (vn < -5) { w.emit('wall', { id: t.id, power: -vn, x: t.x - nx * t.r, z: t.z - nz * t.r }); if (s.onHit) s.onHit(w, t, -vn); }
     }
+  }
+  // A car shoved right over the middle of a fixed wall by another car is put back on the side it came from, still moving into the wall so that it bounces.
+  function crossed(t, s, dx, dz) {
+    const mx = t.x - t.ox, mz = t.z - t.oz, den = mx * dz - mz * dx; if (Math.abs(den) < 1e-9 || mx * mx + mz * mz > 9) return;
+    const k = ((s.x1 - t.ox) * dz - (s.z1 - t.oz) * dx) / den, u = ((s.x1 - t.ox) * mz - (s.z1 - t.oz) * mx) / den; if (k >= 0 && k <= 1 && u >= -.02 && u <= 1.02) { t.x = t.ox; t.z = t.oz; }
   }
   // ---------- car shape: a rounded box, longer than it is wide, so the nose and tail can be swung into things ----------
   const HX = .95, HZ = .5, HR = .45, REACH = HR + Math.hypot(HX, HZ), SPIN = .5; // core half length and width, rim radius, farthest point, resistance to being spun

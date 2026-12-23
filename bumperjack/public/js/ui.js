@@ -158,7 +158,7 @@
   function run(kind, opts) {
     try { G.start(opts); } catch (e) { console.warn(e); return false; }
     M = { kind, opts, prev: opts.seats.map(() => ({})), feed: [], t0: performance.now(), count: 0 };
-    G.paused = false; tagsEl.innerHTML = ''; hudEl.hidden = kind === 'bg';
+    G.paused = false; tagsEl.innerHTML = ''; hudEl.hidden = kind === 'bg'; if (kind === 'bg') TT.talk.stop(); else TT.talk.begin(G.w);
     if (kind !== 'bg') {
       buildHud(); buildTags(); musicN++;
       au('music', ['match1', 'match2', 'match3'][musicN % 3]);
@@ -172,7 +172,7 @@
   G.on((e, w) => {
     if (!M || w !== G.w) return;
     if (M.kind === 'bg') { if (e.t === 'over') setTimeout(() => { if (M && M.kind === 'bg' && G.w === w) cur === 'pick' ? bgPick() : startBg(); }, 2500); return; }
-    au('event', e, w);
+    au('event', e, w); TT.talk.event(e, w);
     const S = M.opts.seats, src = i => (S[i] && S[i].src) || null, pad = i => { const s = src(i); return s && s[0] === 'p' ? +s.slice(1) : -1; };
     const fx = (i, m) => { const p = pad(i); if (p >= 0) TT.net.toPad(p, Object.assign({ t: 'fx' }, m)); }, rum = (i, v) => { const s = src(i); if (s) TT.input.rumble(s, Math.min(1, v)); };
     if (e.t === 'hit') { for (const i of [e.a, e.b]) { fx(i, { k: 'hit', p: Math.round(e.power * 10) / 10 }); rum(i, e.power / 20); } }
@@ -186,6 +186,12 @@
     else if (e.t === 'bomb' || e.t === 'pass') { const b = w.m.bombs.find(q => q.id === e.id); fx(e.id, { k: 'power', item: 'bomb', s: b ? b.t : 0 }); rum(e.id, .6); if (e.from != null) fx(e.from, { k: 'power', item: null }); }
     else if (e.t === 'boom') { koFeed(-1, e.id, 'out'); fx(e.id, { k: 'fall' }); fx(e.id, { k: 'power', item: null }); rum(e.id, 1); }
     else if (e.t === 'rust') { koFeed(e.by, e.id, 'rusty'); fx(e.id, { k: 'fall' }); rum(e.id, .6); }
+    else if (e.t === 'sling') { fx(e.to, { k: 'hit', p: e.power }); rum(e.to, .35 + e.n * .25); rum(e.id, .3); if (e.n > 1) koFeed(e.id, e.to, 'slung', true); }
+    else if (e.t === 'pin') rum(e.id, .2);
+    else if (e.t === 'strike') { feed(e.id, 'strike'); rum(e.id, .8); }
+    else if (e.t === 'towed') { koFeed(-1, e.id, 'towed'); fx(e.id, { k: 'fall' }); rum(e.id, .9); }
+    else if (e.t === 'puff') { feed(e.id, 'puffs up'); rum(e.id, .7); }
+    else if (e.t === 'bowl') rum(e.to, .5);
     else if (e.t === 'grab') { feed(e.id, 'has the flag'); rum(e.id, .3); }
     else if (e.t === 'crown') rum(e.id, .3);
     else if (e.t === 'spill') { if (e.by != null) rum(e.id, .4); }
@@ -259,7 +265,7 @@
       if (c.v !== v) { c.v = v; if (c.sc) c.sc.textContent = v; c.pips.forEach((p, k) => p.classList.toggle('on', k < v)); }
       if (c.lv.length && c.l !== t.lives) { c.l = t.lives; c.lv.forEach((p, k) => p.classList.toggle('on', k < t.lives)); }
       if (c.ten) { const n = Math.max(0, Math.ceil(w.mode.hp ? t.hp / w.mode.hp * 10 : t.charge / w.mode.charge * 10)); if (c.n !== n) { c.n = n; [...c.ten.children].forEach((p, k) => p.classList.toggle('on', k < n)); c.ten.dataset.v = n > 6 ? 'ok' : n > 3 ? 'mid' : 'low'; } }
-      const mk = w.phase === 'over' ? '' : w.mode.id === 'fuse' && v !== '' ? 'bomb' : t.rust ? 'rusty' : w.mode.id === 'hill' && !w.mode.teams && w.m.king === t.id || w.mode.id === 'own' && w.m.own === t.id ? 'has' : ''; if (c.mark !== mk) { if (c.mark) c.el.classList.remove(c.mark); if (mk) c.el.classList.add(mk); c.mark = mk; }
+      const mk = w.phase === 'over' ? '' : w.mode.id === 'fuse' && v !== '' ? 'bomb' : t.rust ? 'rusty' : w.mode.id === 'hill' && !w.mode.teams && w.m.king === t.id || w.mode.id === 'own' && w.m.own === t.id || w.m.big === t.id ? 'has' : ''; if (c.mark !== mk) { if (c.mark) c.el.classList.remove(c.mark); if (mk) c.el.classList.add(mk); c.mark = mk; }
       if (c.item !== t.item) { c.item = t.item; c.it.innerHTML = itemIcon(t.item); }
       const b = Math.round(t.boost * 40) / 40; if (c.b !== b) { c.b = b; c.bst.style.transform = `scaleX(${b})`; }
       const st = t.state === 'out' ? 'out' : t.state === 'drive' ? '' : 'away'; if (c.st !== st) { c.st = st; c.el.classList.toggle('away', st === 'away'); c.el.classList.toggle('out', st === 'out'); }
@@ -267,7 +273,7 @@
       if (t.boosting && (!pv.boost || pv.bt > .7)) { pv.bt = 0; au('sfx', 'boost', { pan: Math.max(-1, Math.min(1, t.x / 22)) * .6, power: (M.opts.seats[i].src ? 1 : .5) * (pv.boost ? .6 : 1) }); } pv.boost = t.boosting;
       const tag = M.tags[i]; if (tag) {
         const on = t.state === 'drive' && w.phase !== 'over';
-        if (on) { const p = G.view.project(t.x, t.y + (w.mode.hp || w.mode.charge ? 4.05 : c.mark === 'bomb' ? 4.1 : c.mark === 'has' && w.mode.id === 'hill' ? 3.8 : 2.3), t.z); tag.style.transform = `translate(${p.x | 0}px,${p.y | 0}px) translate(-50%,-100%)`; }
+        if (on) { const p = G.view.project(t.x, t.y + (w.mode.hp || w.mode.charge ? 4.05 : c.mark === 'bomb' ? 4.1 : c.mark === 'has' && w.mode.id === 'hill' ? 3.8 : c.mark === 'has' && w.mode.id === 'puffer' ? 5.35 : 2.3), t.z); tag.style.transform = `translate(${p.x | 0}px,${p.y | 0}px) translate(-50%,-100%)`; }
         if (tag.hidden === on) tag.hidden = !on;
       }
     });
@@ -479,12 +485,12 @@
   // Match
   SCR.play = { html: () => '', back() {} };
   function pause() {
-    G.paused = true; au('sfx', 'back');
+    G.paused = true; TT.talk.stop(); au('sfx', 'back');
     openLayer({ id: 'pause', cls: 'pause', back: resume, html: () => `<h2 class="big">Paused</h2><div class="col">${btn('resume', 'resume', 'Resume', { attrs: 'data-first data-primary' })}${btn('restart', 'restart', 'Restart')}${btn('quit', 'quit', 'Quit')}</div>` });
   }
   function resume() { closeLayer(); G.paused = false; }
   function unplugged(s) {
-    G.paused = true; au('sfx', 'back'); const n = +s.src.slice(1);
+    G.paused = true; TT.talk.stop(); au('sfx', 'back'); const n = +s.src.slice(1);
     openLayer({ id: 'unplug', cls: 'pause', pad: n, back: resume, html: () => `<h2 class="big">${chip(s.slot, s.name)}</h2><p class="lost">${GLYPH.g}<span>Controller unplugged</span></p><div class="col">${btn('resume', 'resume', 'Bot drives', { attrs: 'data-first data-primary' })}${btn('quit', 'quit', 'Quit')}</div>` });
     s.src = null; M.unplugged = { slot: s.slot, pad: n, seat: s };
   }
@@ -494,7 +500,7 @@
   ACT.quit = () => { closeLayer(); G.paused = false; const k = M && M.kind; if (k === 'party' && party() && P.i) return ACT.finish(); M = null; P = null; keep(); startBg(); go(k === 'season' ? 'season' : 'title'); };
 
   // Results
-  const outs = (w, t) => { if (!w.tubs.some(q => q.outs)) return ''; const [a, b] = w.mode.hp ? ['', ' repair'] : w.mode.id === 'fuse' ? ['', ' blast'] : ['', ' dip']; return `<i></i>${a}<em>${t.outs}</em>${b}${b && t.outs !== 1 ? 's' : ''}`; };
+  const outs = (w, t) => { if (!w.tubs.some(q => q.outs)) return ''; const [a, b] = w.mode.hp ? ['', ' repair'] : w.mode.id === 'fuse' ? ['', ' blast'] : w.mode.id === 'bays' ? ['', ' tow'] : ['', ' dip']; return `<i></i>${a}<em>${t.outs}</em>${b}${b && t.outs !== 1 ? 's' : ''}`; };
   SCR.results = {
     enter() { au('music', 'results'); settle(); },
     back() { ACT.change(); },
@@ -580,13 +586,14 @@
       const v = Math.round((au('getVol') == null ? .8 : au('getVol')) * 10), mu = !!au('muted');
       return `${BUNT()}<section class="settings"><h2 class="big">Settings</h2><div class="col">
         ${step('vol', 'vol', 'Volume', `<span class="meter">${Array.from({ length: 10 }, (_, i) => `<i class="${i < v ? 'on' : ''}"></i>`).join('')}</span>`, '" data-first="')}
-        ${btn('mute', 'mute', mu ? 'Sound off' : 'Sound on')}${btn('full', 'full', document.fullscreenElement ? 'Window' : 'Full screen')}
+        ${btn('mute', 'mute', mu ? 'Sound off' : 'Sound on')}${btn('talk', 'talk', TT.talk.off ? 'Announcers off' : 'Announcers on')}${btn('full', 'full', document.fullscreenElement ? 'Window' : 'Full screen')}
         ${btn('reset', 'reset', this.sure ? 'Reset season?' : 'Reset season', { cls: this.sure ? 'warn' : '' })}${btn('back', 'back', 'Back', { cls: 'small' })}</div></section>`;
     },
     leave() { this.sure = false; }
   };
   LR.vol = (el, d) => { const v = Math.max(0, Math.min(10, Math.round((au('getVol') == null ? .8 : au('getVol')) * 10) + d)); au('vol', v / 10); if (v > 0 && au('muted')) au('mute', false); render(); };
   ACT.mute = () => { au('mute', !au('muted')); render(); };
+  ACT.talk = () => { TT.talk.toggle(); render(); };
   ACT.full = () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.then) p.then(render, () => {}); };
   ACT.reset = () => { if (!SCR.settings.sure) { SCR.settings.sure = true; render(); return; } SEASON.reset(); SCR.settings.sure = false; render(); };
   addEventListener('fullscreenchange', () => { if (cur === 'settings') render(); });
@@ -640,7 +647,7 @@
   let last = performance.now();
   (function frame(now) {
     requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (cur === 'play' && !G.paused) tickHud(dt);
+    if (cur === 'play' && !G.paused) { tickHud(dt); if (M && M.kind !== 'bg') TT.talk.step(dt, G.w); }
     if (cur === 'join') { // a controller that vanished in the lobby gives its seat back
       L.slots.forEach((s, i) => { if (s && s.kind === 'g' && !padOn(+s.src.slice(1))) { L.slots[i] = null; render(); } });
     }

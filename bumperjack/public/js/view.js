@@ -85,7 +85,7 @@
     // Knockout games, two cars left: move in on the pair, closer as they close in and back out as they part. Never wider than the whole map.
     const NEAR = 18.5; // closest the camera gets
     function duel(w, all) {
-      if (still.matches || !(w.mode.last || w.mode.lives) || w.phase === 'count') return null;
+      if (still.matches || !(w.mode.last || w.mode.lives) || w.mode.wide || w.phase === 'count') return null;
       const left = w.tubs.filter(t => t.state !== 'out'); if (!left.length || left.length > 2 || left.some(t => t.state === 'wait')) return null; // someone is coming back: show the map
       const gap = left[1] ? Math.hypot(left[0].x - left[1].x, left[0].z - left[1].z) : 0, ROOM = 3.5 + gap * .32; // floor kept in view round each car
       const at = []; for (const t of left) { for (const [x, z] of [[-ROOM, 0], [ROOM, 0], [0, -ROOM], [0, ROOM]]) at.push([t.x + x, t.z + z]); for (const p of w.props || []) if (p.kind === 'saw' && Math.hypot(p.x - t.x, p.z - t.z) < 9) at.push([p.x, p.z]); }

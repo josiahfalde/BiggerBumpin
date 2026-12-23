@@ -98,9 +98,9 @@ kbd.pad { background: #2f9e5b; color: #fff; border-radius: 50%; width: 1.7rem; h
 .pickhead .big { font-size: 4.2rem; line-height: 1; }
 .board { position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%); display: grid; gap: .8rem; justify-items: center; width: max-content; max-width: 96vw; }
 .board .row { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; }
-.board .modes { display: grid; grid-template-columns: minmax(0, .62fr) repeat(7, minmax(0, 1fr)); width: min(96vw, 92rem); }
-.board .modes .sign { font-size: 1.22rem; padding: .62rem .3rem .78rem; }
-.board .modes .sign:first-child { grid-row: span 2; font-size: 1.6rem; }
+.board .modes { display: grid; gap: .5rem; grid-template-columns: minmax(0, .5fr) repeat(9, minmax(0, 1fr)); width: 95vw; }
+.board .modes .sign { font-size: 1.05rem; padding: .62rem .2rem .78rem; }
+.board .modes .sign:first-child { grid-row: span 2; font-size: 1.5rem; }
 .board .arenas[hidden] { display: none; }
 .board .arenas .sign { background: color-mix(in srgb, var(--sea) 14%, var(--paper)); }
 .board .arenas .sign.sel { background: var(--sea); color: #fff; }
